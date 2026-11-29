@@ -1,0 +1,1 @@
+fwscope by [magikh0e](https://magikh0e.pl/) · [source](https://github.com/magikh0e/fwscope) · GPL-3.0-or-later · [Discussions](https://github.com/magikh0e/fwscope/discussions) · [buy me a coffee](https://buymeacoffee.com/magikh0e)
