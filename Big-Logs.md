@@ -12,7 +12,7 @@ My OPNsense box logs about 850,000 events (200 MB) a day, so fwscope has to cope
 
 ## What you can turn on
 
-**Load options**, under the header, apply to the files you load next. Skipped events never take up memory:
+The load options (the **When loading:** row under the header) apply to the files you load next. Skipped events never take up memory:
 
 - **Skip LAN chatter** drops multicast, broadcast, IGMP and IPv6 neighbor discovery.
 - **Blocks only** drops ALLOW / PASS events, which are usually most of a router's log.

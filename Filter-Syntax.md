@@ -12,7 +12,7 @@ The filter box takes space-separated terms, and all of them must match. Put `-` 
 | `in:` `out:` `iface:` | `in:eth0`, `iface:wg*`, `in:lan` (with OPNsense names loaded) |
 | `flag:` | `flag:syn`, `flag:rst` (SYN ACK FIN RST PSH URG ECE CWR DF) |
 | `type:` `ttl:` `len:` | `type:8` (ICMP echo request), `ttl:1-10` |
-| `act:` | `act:block`, `act:limit_block`, `act:audit_invalid` |
+| `act:` | `act:block`, `act:limit_block`, `act:audit_invalid`. Matches the exact action or its group (block, limit, allow, audit). Rate limits and challenges are in the limit group, so `-act:block` alone still keeps them |
 | `rule:` | `rule:fae55933` (prefix of an OPNsense rule ID), `rule:sshd`, `rule:wan_in`, `rule:Default_deny*` |
 | `host:` | `host:web1`, the machine that wrote the log |
 | `app:` | `app:firefox.exe`, `app:svc*` (Windows Security log) |
@@ -46,12 +46,12 @@ A bare IP or CIDR matches either end, a bare number matches either port, and any
 
 | I want … | Filter |
 |---|---|
-| SSH brute force that wasn't stopped | `dpt:22 -act:block` |
+| SSH connections that got through | `dpt:22 act:allow` (needs allowed connections logged, e.g. `ufw logging medium`) |
 | Attackers that hit both my firewall and my web app | `seen:both` |
 | Scanners fail2ban never banned | `-seen:f2b` plus the Scans card |
-| WAF hits from outside my country on login pages | `path:/wp-login* -cc:US` |
+| WAF hits from outside my country on login pages | `path:/wp-login* -cc:US` (sources with no country, like LAN addresses, are kept too) |
 | What a detection-only WAF would have blocked | `wrule:949110` |
 | Everything except my own LAN | `-src:192.168.0.0/16` (or tick **Public sources only**) |
-| Sources on Spamhaus DROP that still got through | `listed:drop -act:block` |
+| Sources on Spamhaus DROP that weren't stopped | `listed:drop -act:block -act:limit` (the list name must match: `listed:*drop*` for `spamhaus-drop.txt`) |
 
 The filter bar also has time presets (counted back from the newest event in the logs, not from now), action toggles, **Hide broadcast/multicast** and **Public sources only**.

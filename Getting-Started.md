@@ -13,8 +13,8 @@ The start screen has a tab for each kind of log. Pick yours and it shows two thi
 ## Loading logs
 
 - **Drop** files on the page, or use **Open logs**.
-- **Folders:** drop a whole folder (subfolders too), or use **Open logs ▾ → Open a folder**. Hidden files, images, archives other than `.gz` and binaries are skipped.
-- **Paste:** **Open logs ▾ → Paste** takes log lines straight from the clipboard.
+- **Folders:** drop a whole folder (subfolders too), or use **Open logs ▾ → Open a folder…**. Hidden files, images, archives other than `.gz` and binaries are skipped.
+- **Paste:** **Open logs ▾ → Paste log lines…** takes log lines straight from the clipboard.
 - **Rotated logs:** `.gz` files are fine. fwscope detects gzip by its magic bytes, not the name.
 - **Mixed logs:** drop a router's log, a server's UFW log and a WAF log together. They're merged into one timeline, and each source address is cross-checked across all of them.
 
@@ -24,7 +24,7 @@ Lines that aren't log lines are skipped, so you can feed it a whole `syslog`.
 
 Once logs are loaded, **Open logs** turns into **Add logs**, and dropping on the dashboard adds files too. Each addition tells you how many new events it brought and how many duplicates it skipped. UFW's default rsyslog setup writes every line to `ufw.log`, `kern.log` *and* `syslog`, so duplicates are normal.
 
-The **Files** card at the bottom lists every file with its events, duplicates and skipped lines. **Remove** takes one out by re-reading the rest, so the numbers come out as if it had never been loaded. Your filter and view stay put. **Clear** starts over.
+The **Loaded files** card at the bottom lists every file with its events, its duplicates, and the events your load options skipped. **Remove** takes one out by re-reading the rest, so the numbers come out as if it had never been loaded. Your filter and view stay put. **Clear** starts over.
 
 ## Reopening your last session
 

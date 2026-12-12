@@ -6,7 +6,7 @@ I got tired of remembering where every box keeps its logs, so I wrote `fwscope-p
 
 It **only reads**: it never changes a firewall, server or cloud setting. Remote machines are reached with the `ssh` client you already have (Windows 10 and later ship one), so nothing gets installed on your servers or routers, and they don't need Python.
 
-**Get it:** it's attached to every [release](https://github.com/magikh0e/fwscope/releases/latest), and it's also at [`scripts/fwscope-pull.py`](https://github.com/magikh0e/fwscope/blob/main/scripts/fwscope-pull.py). Read it before you run it, rather than piping it from the internet into a shell.
+**Get it:** it's attached to each [release](https://github.com/magikh0e/fwscope/releases/latest) since 1.4.0, and it's also at [`scripts/fwscope-pull.py`](https://github.com/magikh0e/fwscope/blob/main/scripts/fwscope-pull.py). Read it before you run it, rather than piping it from the internet into a shell.
 
 ## Commands
 
@@ -20,7 +20,7 @@ It **only reads**: it never changes a firewall, server or cloud setting. Remote 
 | `python3 fwscope-pull.py aws --bucket B --account A --region R` | AWS VPC Flow Logs, through the `aws` tool |
 | `python3 fwscope-pull.py azure --storage-account NAME` | Azure VNet flow logs (`--container insights-logs-networksecuritygroupflowevent` for NSG), through the `az` tool |
 
-Every command takes `--days N` and `-o FOLDER`, and it prints what it collected and anything it couldn't read. Files are named `<host>-<log>`, so fwscope shows the right **Host** for each. When it's done, drop the folder on fwscope.
+Every pull command takes `--days N` and `-o FOLDER`, and it prints what it collected and anything it couldn't read. Server and firewall files are named `<host>-<log>` and OpenWrt's is named after the router, so fwscope shows the right **Host** for each. Cloud pulls keep their own names. When it's done, drop the folder on fwscope.
 
 ### A few details
 
@@ -47,7 +47,7 @@ It opens a page in your browser with a tab for each source. Fill in the host (or
 - **Only on your computer.** It listens on `127.0.0.1`, port 8765 by default (`--port` changes it, and it moves to the next free port if that one's taken). The address it opens carries a random key that becomes a cookie, and requests for any other host name are refused, so no website you visit can drive it.
 - **No prompts.** It can't answer an SSH prompt, so use key login, and connect once with `ssh` in a terminal first so the host is known. A key with a passphrase needs loading into `ssh-agent` first.
 - **Secrets aren't saved.** Passwords and tokens go to that one run through its environment. The other fields are remembered in your browser for next time.
-- **Open in fwscope** needs fwscope's `index.html` next to the `scripts` folder (as in a clone of the repo), or `--fwscope PATH`. Without it, drop the folder on fwscope as usual.
+- **Open in fwscope** needs fwscope's `index.html` beside the script (as when you download both from a release), next to the `scripts` folder (as in a clone of the repo), or `--fwscope PATH`. Without it, drop the folder on fwscope as usual.
 - **Stopping it:** Ctrl+C in its terminal, or **quit it here** on the page.
 
 Because the port stays the same between runs, fwscope's saved GeoIP databases and settings carry over.
