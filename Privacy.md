@@ -13,7 +13,7 @@ Firewall logs are full of addresses, yours included, so I built fwscope to keep 
 | Last load (parsed events, not files) | IndexedDB | **Forget it**, or untick **Remember last load** |
 | GeoIP databases, blocklists | IndexedDB | **Forget databases**, the remove buttons |
 | OPNsense interface and rule *names* (not the rest of `config.xml`) | local storage | **Forget names** |
-| Since-last-visit fingerprint: *hashed* source addresses, plus the ports, attack types, rule names and countries seen (not hashed) | local storage | **Forget history** |
+| Since-last-visit fingerprint: short *hashes* of the source addresses (enough to keep them from a casual look, though someone with access to this browser's storage could work out which addresses fit), plus the ports, attack types, rule names and countries seen (not hashed) | local storage | **Forget history** |
 | Your view (filter, time range, toggles, Top-list choices) | page address, local storage | **Reset view** |
 | Load options, timezone, theme, rows per page | local storage | change them back |
 | Hostname lookups (address and name, for a week) and the DNS service you picked. Only if you turned Hostnames on | local storage | they expire after a week; clear the site's data to remove them sooner |
