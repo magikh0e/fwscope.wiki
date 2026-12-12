@@ -50,4 +50,6 @@ Behind Cloudflare the jails use fail2ban's `cloudflare-token` action, since a lo
 
 ## Before you run anything
 
-Read the list. Blocking a shared address (a VPN exit, a carrier NAT, a cloud range) can shut real people out. The 7-day expiry on the ipset and nftables formats is there so a mistake undoes itself.
+Read the list, and the script. Only addresses and CIDR ranges can get into a script: each entry is checked again where the script is written. That check was added in 1.5.1, after a review found that a crafted `X-Forwarded-For` header could put other text into one. If you made a block script from WAF logs with an older version, read it through before you run it.
+
+Blocking a shared address (a VPN exit, a carrier NAT, a cloud range) can shut real people out. The 7-day expiry on the ipset and nftables formats is there so a mistake undoes itself.

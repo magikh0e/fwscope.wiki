@@ -28,7 +28,9 @@ journalctl -k -g 'SRC=' -o short-iso --since '-7d' > netfilter.log
 
 - `sudo ufw logging medium` also logs allowed new connections. At `low` you only see blocks and rate limits.
 - firewalld only logs refusals after `firewall-cmd --set-log-denied=all`.
-- `journalctl -o json` works too. So does plain `dmesg`, but those lines have no wall-clock time, so they stay out of the time charts.
+- `journalctl -o json` works too. So does `dmesg -T`. Plain `dmesg` lines have no wall-clock time, so they stay out of the time charts.
+- Only kernel lines count. A line another program wrote, like `sshd[123]: …`, isn't read as a packet log, whatever it quotes.
+- An IPv4 address written as IPv6 (`::ffff:203.0.113.5`, as dual-stack listeners log it) is treated as the IPv4 address.
 
 ## OpenWrt
 
@@ -97,4 +99,4 @@ When several machines write the same kind of log, **Host** tells them apart. Whe
 
 ## Timezones
 
-Classic syslog, `dmesg -T`, Windows Firewall and some WAF logs have no timezone, and syslog has no year either (it's taken from the file's modified date). Set **Logs without a timezone are in**, under the header, to the zone the logging machine was in. ISO, journal and OPNsense times carry their own offset and aren't affected.
+Classic syslog, `dmesg -T`, Windows Firewall and some WAF logs have no timezone, and syslog has no year either (it's taken from the file's modified date). Set **Logs without a timezone are in**, under the header, to the zone the logging machine was in. Times that carry their own offset (journal, RFC 5424, OPNsense's log files) aren't affected. A timestamp with a date but no offset, like `2026-11-07 10:00:00` or OPNsense's Live View JSON, follows the setting too (since 1.5.1).

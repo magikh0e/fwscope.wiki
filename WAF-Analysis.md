@@ -19,7 +19,9 @@ Each request becomes one event: **WAF BLOCK** if it was intercepted, **WAF DETEC
 
 **Attack types** come from the CRS rule numbers: 942xxx is SQLi, 941xxx XSS, 930xxx LFI, 931xxx RFI, 932xxx RCE, 933xxx PHP and 913xxx scanner. Other rule sets usually carry `attack-*` tags, which are used instead.
 
-**Behind Cloudflare,** the WAF sees Cloudflare as the client. When a request comes from Cloudflare's published ranges and has `CF-Connecting-IP`, that address is used, so the real visitor shows up. The header is ignored from anywhere else, because anyone can send it. Behind your own reverse proxy (a private source address), the first `X-Forwarded-For` address is used. This needs the audit logs, since error-log lines carry no headers.
+**Behind Cloudflare,** the WAF sees Cloudflare as the client. When a request comes from Cloudflare's published ranges and has `CF-Connecting-IP`, that address is used, so the real visitor shows up. The header is ignored from anywhere else, because anyone can send it. Behind your own reverse proxy (a private source address), the first `X-Forwarded-For` address is used. Either header has to hold a real address; anything else is ignored and the proxy's own address stays. This needs the audit logs, since error-log lines carry no headers.
+
+**A log is written by whoever is knocking.** Request bodies, user agents, referers and URLs are the visitor's to choose, so fwscope doesn't take their word for anything structural. A request body can't start a record of its own in the native audit log, and in error logs the client is the one the server wrote, not one quoted from the request.
 
 ## If blocking were on
 
@@ -39,7 +41,7 @@ This is a false-positive finder. For each rule, by first path segment (`/exploit
 - **Other requests unblocked:** what it costs
 - **Verdict:** clean, mostly clean (under 10% cost), or trade-off
 
-**Draft exclusions** writes them as `ctl:ruleRemoveById` rules scoped by `REQUEST_FILENAME` (or `REMOTE_ADDR`), each with its numbers in a comment, for your "before CRS" file. They're drafts, so read what each one lets through before you use it.
+**Draft exclusions** writes them as `ctl:ruleRemoveById` rules scoped by `REQUEST_FILENAME` (or `REMOTE_ADDR`), each with its numbers in a comment, for your "before CRS" file. A path with a quote, backslash or space in it is left out, with a comment saying so, because it couldn't be written into a rule safely. They're drafts, so read what each one lets through before you use it.
 
 ## Fake crawlers
 

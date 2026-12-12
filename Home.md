@@ -37,5 +37,5 @@ UFW · nftables · iptables · firewalld · OPNsense / pfSense · Windows Firewa
 
 - **Questions and ideas:** [Discussions](https://github.com/magikh0e/fwscope/discussions)
 - **Bugs:** [Issues](https://github.com/magikh0e/fwscope/issues). Please swap real addresses for documentation ones before you paste log lines.
-- **What changed:** [CHANGELOG](https://github.com/magikh0e/fwscope/blob/main/CHANGELOG.md)
+- **What changed:** [CHANGELOG](https://github.com/magikh0e/fwscope/blob/main/CHANGELOG.md). The current release is 1.5.1, a security release: if you downloaded an older `index.html`, grab the new one.
 - **Like it?** [Buy me a coffee](https://buymeacoffee.com/magikh0e). Mahalo!

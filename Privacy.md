@@ -19,11 +19,11 @@ Firewall logs are full of addresses, yours included, so I built fwscope to keep 
 | Hostname lookups (address and name, for a week) and the DNS service you picked. Only if you turned Hostnames on | local storage | they expire after a week; clear the site's data to remove them sooner |
 | Folded cards, the Never-block list | this browser | unfold, or edit the list |
 
-The page makes no CDN calls and has no analytics.
+The page makes no CDN calls and has no analytics. Since 1.5.1 its Content-Security-Policy enforces that: the browser won't let the page reach anything but itself and the two DNS services below. Saved reports carry a policy of their own, with no network access at all.
 
 ## What can leave it, and only if you ask
 
-- **Hostnames** (off by default): public source addresses on screen go to the DNS-over-HTTPS service you pick, Cloudflare or Google, and so does each name that comes back, to confirm it. It asks before the first lookup. See [[GeoIP and Hostnames]].
+- **Hostnames** (off by default): public source addresses on screen go to the DNS-over-HTTPS service you pick, Cloudflare or Google, and so does each name that comes back, to confirm it. With Google, the lookup asks it not to pass your network's address range on to the name servers it queries. It asks before the first lookup. See [[GeoIP and Hostnames]].
 - **Links you click:** the ↗ AbuseIPDB lookup next to a source in the Top lists and the abuse report's RDAP and AbuseIPDB links (these carry that one address), and the links to the GeoIP providers.
 
 ## What you share yourself

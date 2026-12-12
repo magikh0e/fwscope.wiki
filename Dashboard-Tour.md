@@ -34,6 +34,6 @@ Everything that filters on click works from the keyboard too. Tab to it, Enter f
 
 ## Getting things out
 
-- **Export CSV** writes the current filter, and **Source IP list** a plain list of addresses.
+- **Export CSV** writes the current filter, and **Source IP list** a plain list of addresses. A CSV cell that starts like a formula (`=`, `+`, `-`, `@`) gets a leading apostrophe, so a spreadsheet shows it as text.
 - **Save report** (header): writes the current view to one standalone HTML file with the summary, timeline, map, Top lists, the New and Compare cards, heatmap and scans (plus the what-if and tuning cards with WAF logs). It has no script and no individual log lines, so you can send it to someone without sending your logs. It does include addresses, ports and any names you loaded.
 - **Abuse report** (Events card): narrow the filter to one outside source and it drafts a plain-text report for that network's abuse desk. It covers what happened (for example "a fast port scan: 1,027 ports probed within 3 minutes"), the times in UTC, the ports, and up to 15 sample lines. Your interface and rule names are left out. Nothing is sent: you read it, then copy or save it. The RDAP and AbuseIPDB links only open if you click them.

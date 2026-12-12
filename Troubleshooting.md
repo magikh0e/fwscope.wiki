@@ -7,11 +7,12 @@ fwscope skips lines it doesn't recognise, so a file with nothing it knows gives 
 - **Logging isn't on.** Windows Firewall, firewalld and OpenWrt zones don't log until you turn it on, and ModSecurity only writes an audit log when `SecAuditEngine` is on. The start screen's tab for your format says how to turn each one on, and so does [[Log Formats]].
 - **It's the wrong file.** On Ubuntu, UFW writes to `ufw.log`, `kern.log` and `syslog`, but a system without rsyslog usually has it only in the journal. Use `journalctl -k -g 'UFW ' -o short-iso > ufw.log`.
 - **UFW is logging at `low` and nothing was blocked**, or the log rotated. Check the `.1` and `.gz` copies too.
+- **The lines aren't from the kernel.** Without `kernel:` in the line (or a `dmesg -T` timestamp in front), a line with a program tag like `sshd[123]:` isn't read as a packet log.
 - **The file is a format fwscope doesn't read yet.** Open a [discussion](https://github.com/magikh0e/fwscope/discussions) with a couple of sample lines (documentation addresses, please).
 
 ## Times are off by hours
 
-Some logs carry no timezone: classic syslog, `dmesg -T`, Windows Firewall, and ModSecurity v3 JSON and error-log lines. Set **Logs without a timezone are in**, under the header, to the zone the *logging machine* was in, then load the files again. The setting only applies to files you load after changing it. The dashboard always shows times in your browser's zone.
+Some logs carry no timezone: classic syslog, `dmesg -T`, Windows Firewall, ModSecurity v3 JSON and error-log lines, and any timestamp with a date but no offset (`2026-11-07 10:00:00`). Set **Logs without a timezone are in**, under the header, to the zone the *logging machine* was in, then load the files again. The setting only applies to files you load after changing it. The dashboard always shows times in your browser's zone.
 
 ## Events land in the wrong year
 
@@ -47,6 +48,9 @@ See [[Big Logs]]. Turn on **Blocks only** and **Skip LAN chatter**, or load a we
 | The helper page's pull ends with **Nothing collected** and an `ssh: Permission denied` or `Host key verification failed` line | The page can't answer SSH prompts, so it fails straight away. Connect once with `ssh` in a terminal to accept the host key, and use key login |
 | `Permission denied (publickey)` | Pick the right key with `-i` (or the **SSH key file** field). PuTTY `.ppk` keys need exporting to OpenSSH format with PuTTYgen first |
 | Some files are missing | Root-only logs need `--sudo` on servers, or `sudo` / an administrator prompt for `local` |
+| "N file(s), but something is missing or incomplete", or exit code 2 | A transfer was cut short, or a cloud tool couldn't fetch a day. The notes at the end of the output name the file or day. Run the pull again |
+| "this tab has lost its key" | The helper page's tab no longer holds its key (a new tab, or cleared site data). Open the address the terminal printed again |
+| `azure` or `aws` failed to start on Windows | Fixed in fwscope-pull 1.1.0: download the script again from the latest release |
 | **Open in fwscope** isn't offered | fwscope's `index.html` wasn't found beside the script, next to the `scripts` folder, or in the folder you ran it from. Pass `--fwscope PATH`, or drop the output folder on fwscope |
 
 Still stuck? Ask in [Discussions](https://github.com/magikh0e/fwscope/discussions), or file an [issue](https://github.com/magikh0e/fwscope/issues).
